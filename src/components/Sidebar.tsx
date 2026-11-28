@@ -135,9 +135,6 @@ function itemDaPaginaAtual() {
   return acao ? acao.id : 'visao-geral'
 }
 
-function Sidebar() {
-  const [ativo, setAtivo] = useState(itemDaPaginaAtual)
-  const [acoesAberto, setAcoesAberto] = useState(() => itemDaPaginaAtual() !== 'visao-geral')
 type SidebarProps = {
   ativo: string
   onSelecionar: (id: string) => void
