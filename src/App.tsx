@@ -4,6 +4,8 @@ import ResetPassword from './pages/ResetPassword'
 import Home from './pages/home'
 import Ver from './pages/Ver'
 import Ow from './pages/Ow'
+import Combos from './pages/Combos'
+import Rgb from './pages/RGB'
 
 function App() {
   const path = window.location.pathname
@@ -26,6 +28,18 @@ function App() {
 
   if (path === '/ow') {
     return <Ow />
+  }
+
+  if (path === '/ow') {
+    return <Ow />
+}
+
+  if (path === '/rgb') {
+    return <Rgb />
+  }
+
+  if (path === '/combos') {
+    return <Combos />
   }
 
   return <Login />

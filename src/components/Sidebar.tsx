@@ -118,9 +118,9 @@ const icons = {
 const acoes: { id: string; label: string; icon: ReactNode; rota?: string }[] = [
   { id: 'bl-adega', label: 'BL Adega', icon: icons.estrela },
   { id: 'ver', label: 'VER', icon: icons.carteira, rota: '/ver' },
-  { id: 'rgb', label: 'RGB', icon: icons.rgb },
+  { id: 'rgb', label: 'RGB', icon: icons.rgb, rota: '/rgb' },
   { id: 'ow', label: 'OW', icon: icons.garrafa, rota: '/ow' },
-  { id: 'combos', label: 'Combos', icon: icons.carrinho },
+  { id: 'combos', label: 'Combos', icon: icons.carrinho, rota: '/combos' },
 ]
 
 const itensPrincipais = [
@@ -136,8 +136,8 @@ function itemDaPaginaAtual() {
 }
 
 type SidebarProps = {
-  ativo: string
-  onSelecionar: (id: string) => void
+  ativo?: string
+  onSelecionar?: (id: string) => void
 }
 
 function Sidebar({ ativo, onSelecionar: setAtivo }: SidebarProps) {
