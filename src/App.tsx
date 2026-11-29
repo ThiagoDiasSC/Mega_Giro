@@ -1,3 +1,4 @@
+
 import Login from './pages/Login'
 import ForgotPassword from './pages/ForgotPassword'
 import ResetPassword from './pages/ResetPassword'
@@ -6,6 +7,7 @@ import Ver from './pages/Ver'
 import Ow from './pages/Ow'
 import Combos from './pages/Combos'
 import Rgb from './pages/RGB'
+import Bonificacao from './pages/Bonificacao'
 
 function App() {
   const path = window.location.pathname
@@ -15,8 +17,8 @@ function App() {
   }
 
   if (path === '/redefinir-senha') {
-  return <ResetPassword />
-}
+    return <ResetPassword />
+  }
 
   if (path === '/home') {
     return <Home />
@@ -30,16 +32,16 @@ function App() {
     return <Ow />
   }
 
-  if (path === '/ow') {
-    return <Ow />
-}
-
   if (path === '/rgb') {
     return <Rgb />
   }
 
   if (path === '/combos') {
     return <Combos />
+  }
+
+  if (path === '/bonificacao') {
+    return <Bonificacao />
   }
 
   return <Login />
