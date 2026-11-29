@@ -118,9 +118,9 @@ const icons = {
 const acoes: { id: string; label: string; icon: ReactNode; rota?: string }[] = [
   { id: 'bl-adega', label: 'BL Adega', icon: icons.estrela },
   { id: 'ver', label: 'VER', icon: icons.carteira, rota: '/ver' },
-  { id: 'rgb', label: 'RGB', icon: icons.rgb },
+  { id: 'rgb', label: 'RGB', icon: icons.rgb, rota: '/rgb' },
   { id: 'ow', label: 'OW', icon: icons.garrafa, rota: '/ow' },
-  { id: 'combos', label: 'Combos', icon: icons.carrinho },
+  { id: 'combos', label: 'Combos', icon: icons.carrinho, rota: '/combos' },
 ]
 
 const itensPrincipais: { id: string; label: string; icon: ReactNode; rota?: string }[] = [
@@ -133,6 +133,11 @@ const itensPrincipais: { id: string; label: string; icon: ReactNode; rota?: stri
 function itemDaPaginaAtual() {
   const item = [...acoes, ...itensPrincipais].find((i) => i.rota === window.location.pathname)
   return item ? item.id : 'visao-geral'
+}
+
+type SidebarProps = {
+  ativo?: string
+  onSelecionar?: (id: string) => void
 }
 
 // O grupo "Ações" começa aberto só quando a página atual é uma das ações
