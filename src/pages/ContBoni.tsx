@@ -593,7 +593,7 @@ function ContBoni() {
   const [porteSelecionado, setPorteSelecionado] = useState<string | null>(null)
 
   const linhasAcoes: AcaoLinha[] = useMemo(() => {
-    const baseComTotal = ACOES_DADOS.map((item) => {
+    const baseComTotal: AcaoLinha[] = ACOES_DADOS.map((item): AcaoLinha => {
       const somaRevenda = ACOES_COLUNAS.reduce(
         (acc, col) => acc + (item.valores[col.key] ?? 0),
         0
