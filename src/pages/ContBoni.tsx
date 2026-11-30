@@ -1246,3 +1246,5 @@ function ContBoni() {
     </div>
   )
 }
+
+export default ContBoni

@@ -5,6 +5,7 @@ import Home from './pages/home'
 import BlAdega from './pages/BlAdega'
 import ContBoni from './pages/ContBoni'
 
+
 function App() {
   const path = window.location.pathname
 

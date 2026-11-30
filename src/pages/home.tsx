@@ -58,7 +58,7 @@ function Home() {
         </svg>
 
         {/* TODO: trocar pelo nome do usuário logado */}
-        <span className="home-header-user">Mateus Henrique</span>
+        <span className="home-header-user">Thiago Dias Oliveira</span>
       </header>
 
       {/* Corpo: menu lateral + conteúdo */}
