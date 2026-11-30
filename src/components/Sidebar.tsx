@@ -131,13 +131,37 @@ const itensPrincipais = [
 ]
 
 function Sidebar() {
-  const [ativo, setAtivo] = useState('visao-geral')
+  const [ativo, setAtivo] = useState(() => {
+    if (window.location.pathname === '/bl-adega') return 'bl-adega'
+    if (window.location.pathname === '/cont-boni') return 'bonificacao'
+    return 'visao-geral'
+  })
+
   const [acoesAberto, setAcoesAberto] = useState(true)
   const [configAberto, setConfigAberto] = useState(true)
   const [modoEscuro, setModoEscuro] = useState(false)
 
   function classeItem(id: string) {
     return ativo === id ? 'sidebar-item sidebar-item-active' : 'sidebar-item'
+  }
+
+  function handleNavegar(id: string) {
+    setAtivo(id)
+
+    if (id === 'bl-adega') {
+      window.location.href = '/bl-adega'
+      return
+    }
+
+    if (id === 'bonificacao') {
+      window.location.href = '/cont-boni'
+      return
+    }
+
+    if (id === 'visao-geral') {
+      window.location.href = '/home'
+      return
+    }
   }
 
   function handleSair() {
@@ -152,7 +176,7 @@ function Sidebar() {
         <button
           type="button"
           className={classeItem('visao-geral')}
-          onClick={() => setAtivo('visao-geral')}
+          onClick={() => handleNavegar('visao-geral')}
         >
           {icons.visaoGeral}
           <span>Visão geral</span>
@@ -178,7 +202,7 @@ function Sidebar() {
                 key={item.id}
                 type="button"
                 className={classeItem(item.id) + ' sidebar-subitem'}
-                onClick={() => setAtivo(item.id)}
+                onClick={() => handleNavegar(item.id)}
               >
                 {item.icon}
                 <span>{item.label}</span>
@@ -193,7 +217,7 @@ function Sidebar() {
               key={item.id}
               type="button"
               className={classeItem(item.id)}
-              onClick={() => setAtivo(item.id)}
+              onClick={() => handleNavegar(item.id)}
             >
               {item.icon}
               <span>{item.label}</span>
