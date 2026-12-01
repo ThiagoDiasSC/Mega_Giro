@@ -42,6 +42,25 @@
   --sucesso-fundo: #e6f4ea;
   --sucesso-borda: #b7e1cd;
 
+  /* Métricas do Controle de Bonificação (cabeçalhos e totais) */
+  --metrica-rob: #1f4e9c;
+  --metrica-mbv: var(--verde-principal);
+  --metrica-bonif-revenda: var(--erro);
+  --metrica-bonif-trade: #13295e;
+  --metrica-bonif-fabrica: #5b5f66;
+  --metrica-mbv-cr: var(--verde-escuro);
+  --metrica-margem: #3b2a4f;
+  --cabecalho-secundario: #e4e8ee;
+
+  /* Porte de clientes (gráfico do Controle de Bonificação)
+     Rampa ordenada em verde: quanto maior o porte, mais escuro.
+     Validada (contraste e separação entre tons) — mantenha a ordem ao trocar. */
+  --porte-sem-porte: #86c298;
+  --porte-bronze: #4fa36a;
+  --porte-prata: #22844a;
+  --porte-ouro: #126236;
+  --porte-diamante: #083f21;
+
   color: var(--texto-principal);
   background: var(--fundo-pagina);
 }
