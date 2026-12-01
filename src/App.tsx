@@ -6,6 +6,7 @@ import BlAdega from './pages/BlAdega'
 import Ver from './pages/Ver'
 import Ow from './pages/Ow'
 import Bonificacao from './pages/Bonificacao'
+import Rgb from './pages/Rgb'
 
 function App() {
   const path = window.location.pathname
@@ -32,6 +33,10 @@ function App() {
 
   if (path === '/ow') {
     return <Ow />
+  }
+
+  if (path === '/rgb') {
+    return <Rgb />
   }
 
   if (path === '/bonificacao') {

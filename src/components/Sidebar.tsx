@@ -118,7 +118,7 @@ const icons = {
 const acoes: { id: string; label: string; icon: ReactNode; rota?: string }[] = [
   { id: 'bl-adega', label: 'BL Adega', icon: icons.estrela, rota: '/bl-adega' },
   { id: 'ver', label: 'VER', icon: icons.carteira, rota: '/ver' },
-  { id: 'rgb', label: 'RGB', icon: icons.rgb },
+  { id: 'rgb', label: 'RGB', icon: icons.rgb, rota: '/rgb' },
   { id: 'ow', label: 'OW', icon: icons.garrafa, rota: '/ow' },
   { id: 'combos', label: 'Combos', icon: icons.carrinho },
 ]
