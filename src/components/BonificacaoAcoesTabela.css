@@ -1,0 +1,93 @@
+/* Tabela de bonificação por ação x filial — cores vêm das variáveis do src/index.css */
+.acoes-tabela-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  padding: 16px;
+}
+
+.acoes-tabela {
+  border-collapse: collapse;
+  font-size: 10px;
+  white-space: nowrap;
+  color: var(--texto-principal);
+}
+
+.acoes-tabela th,
+.acoes-tabela td {
+  border: 1px solid var(--borda);
+  padding: 4px 6px;
+}
+
+/* Cabeçalho */
+.acoes-tabela th {
+  color: var(--texto-sobre-verde);
+  text-align: center;
+  border-color: var(--verde-principal);
+}
+
+.acoes-tabela .col-marca {
+  background: var(--verde-principal);
+  font-weight: 800;
+  font-size: 11px;
+  min-width: 110px;
+  position: sticky;
+  left: 0;
+  z-index: 2;
+}
+
+.acoes-tabela .th-acao,
+.acoes-tabela .th-sku {
+  background: var(--verde-escuro);
+}
+
+.acoes-tabela .th-acao {
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.acoes-tabela .th-sku {
+  font-weight: 700;
+  font-size: 9px;
+  min-width: 82px;
+}
+
+/* Corpo */
+.acoes-tabela .col-filial {
+  font-weight: 700;
+  background: var(--fundo-card);
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+.acoes-tabela tbody tr:nth-child(even) td {
+  background: var(--fundo-hover);
+}
+
+.acoes-tabela .moeda {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.acoes-tabela tbody .td-total {
+  font-weight: 800;
+  background: var(--verde-claro);
+}
+
+/* Linha Total Geral */
+.acoes-tabela tfoot td {
+  background: var(--verde-principal);
+  color: var(--texto-sobre-verde);
+  font-weight: 700;
+  padding: 10px 6px;
+  border-color: var(--verde-escuro);
+}
+
+.acoes-tabela tfoot .col-filial {
+  background: var(--verde-principal);
+}
+
+.acoes-tabela tfoot .td-total {
+  background: var(--verde-escuro);
+}

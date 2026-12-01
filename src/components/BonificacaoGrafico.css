@@ -1,0 +1,182 @@
+/* Barras segmentadas 100% — cores vêm das variáveis do src/index.css */
+.grafico {
+  margin: 0;
+  padding: 20px 24px 24px;
+  background: var(--fundo-card);
+  border: 1px solid var(--borda);
+  border-radius: 9px;
+  color: var(--texto-principal);
+}
+
+/* Título + legenda */
+.grafico-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: 20px;
+}
+
+.grafico-topo h2 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.grafico-topo p {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: 11px;
+}
+
+.grafico-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grafico-legenda li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--texto-secundario);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.grafico-legenda i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+/* Linhas: métrica | barra | total */
+.grafico-linhas {
+  display: flex;
+  flex-direction: column;
+}
+
+.grafico-linha {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 130px;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--fundo-hover);
+}
+
+.grafico-linha:first-child {
+  border-top: none;
+}
+
+.grafico-metrica {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.grafico-total {
+  color: var(--texto-secundario);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Barra: blocos separados por 2px de respiro */
+.grafico-barra {
+  display: flex;
+  gap: 2px;
+  height: 28px;
+}
+
+.grafico-bloco {
+  position: relative;
+  flex-basis: 0;
+  min-width: 2px;
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: default;
+  transition: opacity 0.15s;
+}
+
+.grafico-bloco.esmaecido {
+  opacity: 0.45;
+}
+
+.grafico-bloco:focus-visible {
+  outline: 2px solid var(--texto-principal);
+  outline-offset: 2px;
+}
+
+/* Tooltip */
+.grafico-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 170px;
+  padding: 8px 10px;
+  background: var(--fundo-card);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px var(--sombra);
+  color: var(--texto-secundario);
+  font-size: 11px;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.grafico-tooltip[data-lado='esquerda'] {
+  left: 0;
+}
+
+.grafico-tooltip[data-lado='direita'] {
+  right: 0;
+}
+
+.grafico-tooltip-titulo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--texto-principal);
+  font-weight: 700;
+}
+
+.grafico-tooltip-titulo i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.grafico-tooltip strong {
+  color: var(--texto-principal);
+  font-size: 14px;
+}
+
+@media (max-width: 700px) {
+  .grafico {
+    padding: 16px;
+  }
+
+  .grafico-linha {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+  }
+
+  .grafico-barra {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
