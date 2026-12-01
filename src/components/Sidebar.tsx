@@ -115,29 +115,34 @@ const icons = {
   ),
 }
 
-const acoes = [
-  { id: 'bl-adega', label: 'BL Adega', icon: icons.estrela },
-  { id: 'ver', label: 'VER', icon: icons.carteira },
-  { id: 'rgb', label: 'RGB', icon: icons.rgb },
-  { id: 'ow', label: 'OW', icon: icons.garrafa },
-  { id: 'combos', label: 'Combos', icon: icons.carrinho },
+const acoes: { id: string; label: string; icon: ReactNode; rota?: string }[] = [
+  { id: 'bl-adega', label: 'BL Adega', icon: icons.estrela, rota: '/bl-adega' },
+  { id: 'ver', label: 'VER', icon: icons.carteira, rota: '/ver' },
+  { id: 'rgb', label: 'RGB', icon: icons.rgb, rota: '/rgb' },
+  { id: 'ow', label: 'OW', icon: icons.garrafa, rota: '/ow' },
+  { id: 'combos', label: 'Combos', icon: icons.carrinho, rota: '/combos' },
 ]
 
-const itensPrincipais = [
-  { id: 'bonificacao', label: 'Controle de Bonificação', icon: icons.documento },
+const itensPrincipais: { id: string; label: string; icon: ReactNode; rota?: string }[] = [
+  { id: 'bonificacao', label: 'Controle de Bonificação', icon: icons.documento, rota: '/cont-boni' },
   { id: 'importacoes', label: 'Importações', icon: icons.documento },
   { id: 'cadastros', label: 'Cadastros', icon: icons.lista },
   { id: 'clientes', label: 'Clientes', icon: icons.usuarios },
 ]
 
-function Sidebar() {
-  const [ativo, setAtivo] = useState(() => {
-    if (window.location.pathname === '/bl-adega') return 'bl-adega'
-    if (window.location.pathname === '/cont-boni') return 'bonificacao'
-    return 'visao-geral'
-  })
+function itemDaPaginaAtual() {
+  const item = [...acoes, ...itensPrincipais].find((i) => i.rota === window.location.pathname)
+  return item ? item.id : 'visao-geral'
+}
 
-  const [acoesAberto, setAcoesAberto] = useState(true)
+// O grupo "Ações" começa aberto só quando a página atual é uma das ações
+function paginaAtualEhAcao() {
+  return acoes.some((item) => item.rota === window.location.pathname)
+}
+
+function Sidebar() {
+  const [ativo, setAtivo] = useState(itemDaPaginaAtual)
+  const [acoesAberto, setAcoesAberto] = useState(paginaAtualEhAcao)
   const [configAberto, setConfigAberto] = useState(true)
   const [modoEscuro, setModoEscuro] = useState(false)
 
@@ -148,13 +153,10 @@ function Sidebar() {
   function handleNavegar(id: string) {
     setAtivo(id)
 
-    if (id === 'bl-adega') {
-      window.location.href = '/bl-adega'
-      return
-    }
+    const item = [...acoes, ...itensPrincipais].find((item) => item.id === id)
 
-    if (id === 'bonificacao') {
-      window.location.href = '/cont-boni'
+    if (item?.rota) {
+      window.location.href = item.rota
       return
     }
 
@@ -162,6 +164,8 @@ function Sidebar() {
       window.location.href = '/home'
       return
     }
+
+    setAcoesAberto(false)
   }
 
   function handleSair() {
