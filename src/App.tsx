@@ -2,6 +2,7 @@ import Login from './pages/Login'
 import ForgotPassword from './pages/ForgotPassword'
 import ResetPassword from './pages/ResetPassword'
 import Home from './pages/home'
+import BlAdega from './pages/BlAdega'
 import Ver from './pages/Ver'
 import Ow from './pages/Ow'
 import Bonificacao from './pages/Bonificacao'
@@ -19,6 +20,10 @@ function App() {
 
   if (path === '/home') {
     return <Home />
+  }
+
+  if (path === '/bl-adega') {
+    return <BlAdega />
   }
 
   if (path === '/ver') {
