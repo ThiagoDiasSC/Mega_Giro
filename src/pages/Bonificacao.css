@@ -7,49 +7,39 @@
   padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
   font-family: 'Inter', sans-serif;
 }
 
 /* Título da página */
 .bonificacao-title {
-  margin-bottom: 0;
+  margin-bottom: 16px;
 }
 
 .bonificacao-title h1 {
   margin: 0 0 6px;
-  color: var(--texto-principal);
+  color: #182230;
   font-size: 20px;
   font-weight: 700;
 }
 
 .bonificacao-title p {
   margin: 0;
-  color: var(--texto-secundario);
+  color: #667085;
   font-size: 11px;
 }
 
 /* Painel branco */
 .bonificacao-content {
-  min-width: 0;
-  background: var(--fundo-card);
-  border: 1px solid var(--borda);
+  flex: 1;
+  min-height: 450px;
+  background: #FFFFFF;
+  border: 1px solid #EAECF0;
   border-radius: 9px;
-  box-shadow: 0 1px 3px var(--sombra);
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
 }
 
 @media (max-width: 600px) {
   .bonificacao-container {
     padding: 12px;
   }
-}
-
-/* Filtro de gerência (acima da tabela por porte e do gráfico) */
-.bonificacao-filtros {
-  padding: 16px 16px 0;
-}
-
-/* Gráfico abaixo da tabela por porte */
-.bonificacao-grafico {
-  padding: 0 16px 16px;
 }
