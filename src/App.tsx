@@ -7,6 +7,7 @@ import Ver from './pages/Ver'
 import Ow from './pages/Ow'
 import Bonificacao from './pages/Bonificacao'
 import Rgb from './pages/Rgb'
+import Combos from './pages/Combos'
 
 function App() {
   const path = window.location.pathname
@@ -41,6 +42,10 @@ function App() {
 
   if (path === '/bonificacao') {
     return <Bonificacao />
+  }
+
+  if (path === '/combos') {
+    return <Combos />
   }
 
   return <Login />
