@@ -30,10 +30,6 @@ function App() {
     return <Ow />
   }
 
-  if (path === '/ow') {
-    return <Ow />
-}
-
   if (path === '/rgb') {
     return <Rgb />
   }

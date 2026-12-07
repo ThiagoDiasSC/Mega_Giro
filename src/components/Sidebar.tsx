@@ -141,19 +141,25 @@ type SidebarProps = {
 }
 
 function Sidebar({ ativo, onSelecionar: setAtivo }: SidebarProps) {
-  const [acoesAberto, setAcoesAberto] = useState(false)
+  const [acoesAberto, setAcoesAberto] = useState(() =>
+  acoes.some((item) => item.rota === window.location.pathname)
+)
   const [configAberto, setConfigAberto] = useState(true)
   const [modoEscuro, setModoEscuro] = useState(false)
 
   function classeItem(id: string) {
-    return ativo === id ? 'sidebar-item sidebar-item-active' : 'sidebar-item'
-  }
+  const itemAtivo = ativo ?? itemDaPaginaAtual()
+
+  return itemAtivo === id
+    ? 'sidebar-item sidebar-item-active'
+    : 'sidebar-item'
+}
 
   // Abas fora de "Ações" fecham o grupo
-  function selecionarForaDeAcoes(id: string) {
-    setAtivo(id)
-    setAcoesAberto(false)
-  }
+ function selecionarForaDeAcoes(id: string) {
+  setAtivo?.(id)
+  setAcoesAberto(false)
+}
 
   function handleSair() {
     window.location.href = '/'
@@ -197,9 +203,9 @@ function Sidebar({ ativo, onSelecionar: setAtivo }: SidebarProps) {
                 type="button"
                 className={classeItem(item.id) + ' sidebar-subitem'}
                 onClick={() => {
-                  setAtivo(item.id)
-                  if (item.rota) window.location.href = item.rota
-                }}
+  setAtivo?.(item.id)
+  if (item.rota) window.location.href = item.rota
+}}
               >
                 {item.icon}
                 <span>{item.label}</span>
