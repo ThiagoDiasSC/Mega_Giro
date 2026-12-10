@@ -1,0 +1,8 @@
+/* Tela de Cadastros — título, card e abas vêm do Bonificacao.css e do BlAdega.css */
+.cadastros-card {
+  overflow: hidden; /* mantém a barra de abas dentro da borda arredondada */
+}
+
+.cadastros-card .tabs-buttons {
+  flex-wrap: wrap;
+}

@@ -1,0 +1,36 @@
+/* Etiqueta de situação — cores vêm das variáveis do src/index.css */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-badge-sucesso {
+  background: var(--sucesso-fundo);
+  border-color: var(--sucesso-borda);
+  color: var(--sucesso);
+}
+
+.status-badge-aviso {
+  background: var(--aviso-fundo);
+  border-color: var(--aviso-borda);
+  color: var(--aviso);
+}
+
+.status-badge-erro {
+  background: var(--erro-fundo);
+  border-color: var(--erro-borda);
+  color: var(--erro);
+}
+
+.status-badge-neutro {
+  background: var(--fundo-desabilitado);
+  border-color: var(--borda);
+  color: var(--texto-secundario);
+}

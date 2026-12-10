@@ -1,0 +1,74 @@
+/* Botões padrão das telas novas — cores vêm das variáveis do src/index.css */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.botao-primario {
+  background: var(--verde-principal);
+  color: var(--texto-sobre-verde);
+}
+
+.botao-primario:hover:not(:disabled) {
+  background: var(--verde-escuro);
+}
+
+.botao-secundario {
+  background: var(--fundo-card);
+  border-color: var(--borda);
+  color: var(--texto-principal);
+}
+
+.botao-secundario:hover:not(:disabled) {
+  background: var(--fundo-hover);
+}
+
+.botao-perigo {
+  background: var(--erro);
+  color: var(--texto-sobre-verde);
+}
+
+.botao-perigo:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+/* Botões de texto usados na coluna de ações das tabelas */
+.botao-link {
+  padding: 2px 6px;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  color: var(--verde-principal);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.botao-link:hover {
+  background: var(--verde-claro);
+}
+
+.botao-link-perigo {
+  color: var(--erro);
+}
+
+.botao-link-perigo:hover {
+  background: var(--erro-fundo);
+}
+
+.botao:focus-visible,
+.botao-link:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--verde-foco);
+}

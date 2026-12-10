@@ -41,6 +41,9 @@
   --sucesso: #1e4620;
   --sucesso-fundo: #e6f4ea;
   --sucesso-borda: #b7e1cd;
+  --aviso: #7a4f00;
+  --aviso-fundo: #fff4d6;
+  --aviso-borda: #f0d79a;
 
   /* Métricas do Controle de Bonificação (cabeçalhos e totais) */
   --metrica-rob: #1f4e9c;

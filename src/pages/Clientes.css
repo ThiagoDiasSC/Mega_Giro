@@ -1,0 +1,148 @@
+/* Tela de Clientes — título e cards brancos vêm do Bonificacao.css.
+   Cores vêm das variáveis do src/index.css */
+.clientes-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.clientes-topo .botao {
+  text-decoration: none;
+}
+
+/* Indicadores — mesmo formato dos cards da Visão geral */
+.clientes-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.6fr);
+  gap: 12px;
+}
+
+.clientes-kpi {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  min-height: 110px;
+  padding: 13px 14px;
+  background: var(--fundo-card);
+  border: 1px solid var(--borda);
+  border-radius: 9px;
+  box-shadow: 0 1px 3px var(--sombra);
+}
+
+.clientes-kpi strong {
+  color: var(--texto-principal);
+  font-size: 23px;
+  line-height: 29px;
+  font-weight: 700;
+}
+
+.clientes-kpi-rotulo {
+  color: var(--texto-secundario);
+  font-size: 10px;
+}
+
+.clientes-kpi-nota {
+  color: var(--texto-secundario);
+  font-size: 9px;
+}
+
+.clientes-kpi-positivo {
+  color: var(--verde-principal);
+}
+
+.clientes-kpi-revendas ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.clientes-kpi-revendas li {
+  display: grid;
+  grid-template-columns: 92px 1fr 52px;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+}
+
+.clientes-kpi-revendas li span {
+  color: var(--texto-secundario);
+  white-space: nowrap;
+}
+
+.clientes-kpi-revendas li b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.clientes-kpi-barra {
+  height: 6px;
+  background: var(--verde-claro);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.clientes-kpi-barra div {
+  height: 100%;
+  background: var(--verde-principal);
+  border-radius: 10px;
+}
+
+/* Filtros + tabela */
+.clientes-secao {
+  padding: 16px;
+}
+
+.clientes-filtros {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.clientes-filtros-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  align-items: end;
+  gap: 10px 12px;
+}
+
+.clientes-filtro-busca {
+  grid-column: span 2;
+}
+
+.clientes-filtro-limpar .botao {
+  width: 100%;
+}
+
+.clientes-tabela-carregando tbody {
+  opacity: 0.5;
+}
+
+@media (max-width: 1100px) {
+  .clientes-kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .clientes-kpi-revendas {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .clientes-kpis {
+    grid-template-columns: 1fr;
+  }
+
+  .clientes-filtro-busca {
+    grid-column: auto;
+  }
+}

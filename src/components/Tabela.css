@@ -1,0 +1,71 @@
+/* Tabela padrão das telas de cadastro/consulta — mesmo visual da tabela do
+   Controle de Bonificação (cabeçalho verde, zebra, linha de total verde).
+   Cores vêm das variáveis do src/index.css */
+.tabela-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  white-space: nowrap;
+  color: var(--texto-principal);
+}
+
+.tabela th,
+.tabela td {
+  padding: 7px 10px;
+  border: 1px solid var(--borda);
+  text-align: left;
+}
+
+.tabela th {
+  background: var(--verde-escuro);
+  border-color: var(--verde-principal);
+  color: var(--texto-sobre-verde);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.tabela tbody tr:nth-child(even) td {
+  background: var(--fundo-hover);
+}
+
+.tabela tbody tr.tabela-linha-clicavel {
+  cursor: pointer;
+}
+
+.tabela tbody tr.tabela-linha-clicavel:hover td {
+  background: var(--verde-claro);
+}
+
+/* Valores numéricos alinhados à direita */
+.tabela .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabela .centro {
+  text-align: center;
+}
+
+.tabela tbody .valor-negativo {
+  color: var(--erro);
+  font-weight: 700;
+}
+
+.tabela tfoot td {
+  background: var(--verde-principal);
+  border-color: var(--verde-escuro);
+  color: var(--texto-sobre-verde);
+  font-weight: 700;
+}
+
+.tabela-vazia {
+  padding: 24px 10px;
+  color: var(--texto-suave);
+  font-style: italic;
+  text-align: center;
+}

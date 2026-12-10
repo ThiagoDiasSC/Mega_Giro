@@ -1,0 +1,175 @@
+/* Upload de importação — cores vêm das variáveis do src/index.css */
+.upload {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 11px;
+}
+
+.upload-formato {
+  padding: 10px 12px;
+  background: var(--fundo-input);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  color: var(--texto-secundario);
+}
+
+.upload-formato p {
+  margin: 0;
+}
+
+.upload-formato details {
+  margin-top: 6px;
+}
+
+.upload-formato summary {
+  color: var(--verde-principal);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.upload-formato .upload-formato-alerta {
+  margin-top: 6px;
+  color: var(--aviso);
+  font-weight: 600;
+}
+
+.upload-colunas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.upload-colunas li {
+  padding: 2px 8px;
+  background: var(--fundo-card);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  color: var(--texto-principal);
+  font-size: 10px;
+}
+
+/* Área de arrastar e soltar */
+.upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 28px 16px;
+  background: var(--fundo-input);
+  border: 2px dashed var(--borda-forte);
+  border-radius: 9px;
+  color: var(--texto-secundario);
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.upload-area:hover,
+.upload-area-ativa {
+  background: var(--verde-claro);
+  border-color: var(--verde-principal);
+}
+
+.upload-area:focus-within {
+  box-shadow: 0 0 0 3px var(--verde-foco);
+}
+
+.upload-area input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.upload-area svg {
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: var(--verde-principal);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.upload-area strong {
+  color: var(--texto-principal);
+  font-size: 12px;
+}
+
+.upload-arquivo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.upload-erro {
+  margin: 0;
+  padding: 8px 12px;
+  background: var(--erro-fundo);
+  border: 1px solid var(--erro-borda);
+  border-radius: 6px;
+  color: var(--erro);
+  font-weight: 600;
+}
+
+/* Resumo */
+.upload-resumo {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.upload-resumo div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--fundo-card);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+}
+
+.upload-resumo span {
+  color: var(--texto-secundario);
+  font-size: 10px;
+}
+
+.upload-resumo strong {
+  font-size: 15px;
+}
+
+.upload-resumo .upload-resumo-aviso {
+  background: var(--aviso-fundo);
+  border-color: var(--aviso-borda);
+}
+
+.upload-resumo .upload-resumo-aviso strong {
+  color: var(--aviso);
+}
+
+/* Validação de colunas */
+.upload-validacao p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+}
+
+.upload-subtitulo {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .upload-resumo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

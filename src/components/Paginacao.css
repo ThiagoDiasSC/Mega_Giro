@@ -1,0 +1,45 @@
+/* Paginação — cores vêm das variáveis do src/index.css */
+.paginacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  color: var(--texto-secundario);
+  font-size: 11px;
+}
+
+.paginacao-botoes {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.paginacao-pagina {
+  padding: 0 8px;
+}
+
+.paginacao button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: var(--fundo-card);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  color: var(--texto-principal);
+  font-size: 13px;
+}
+
+.paginacao button:hover:not(:disabled) {
+  background: var(--fundo-hover);
+}
+
+.paginacao button:disabled {
+  opacity: 0.4;
+}
+
+.paginacao button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--verde-foco);
+}

@@ -1,0 +1,210 @@
+/* Campos de formulário dos cadastros — cores vêm das variáveis do src/index.css */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 11px;
+}
+
+.form-secao h3 {
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--borda);
+  color: var(--verde-escuro);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.form-grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
+}
+
+.form-grade-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.campo-largo {
+  grid-column: 1 / -1;
+}
+
+.campo-rotulo {
+  color: var(--texto-secundario);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.campo-rotulo .obrigatorio {
+  color: var(--erro);
+}
+
+.campo input[type='text'],
+.campo input[type='date'],
+.campo input[type='month'],
+.campo select {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  background: var(--fundo-input);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  color: var(--texto-principal);
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.campo input:focus,
+.campo select:focus {
+  outline: none;
+  border-color: var(--verde-principal);
+  box-shadow: 0 0 0 3px var(--verde-foco);
+}
+
+.campo input:read-only {
+  background: var(--fundo-desabilitado);
+  color: var(--texto-secundario);
+}
+
+.campo-invalido input,
+.campo-invalido select,
+.campo-invalido .opcoes-marcar {
+  border-color: var(--erro);
+}
+
+.campo-erro {
+  color: var(--erro);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.campo-ajuda {
+  color: var(--texto-suave);
+  font-size: 10px;
+}
+
+/* Lista de checkboxes em chips (revendas, produtos) */
+.opcoes-marcar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 2px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+
+.opcao-marcar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  background: var(--fundo-card);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  color: var(--texto-principal);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.opcao-marcar:has(input:checked) {
+  background: var(--verde-claro);
+  border-color: var(--verde-principal);
+  color: var(--verde-escuro);
+}
+
+.opcao-marcar:has(input:focus-visible) {
+  box-shadow: 0 0 0 3px var(--verde-foco);
+}
+
+.opcao-marcar input {
+  accent-color: var(--verde-principal);
+  margin: 0;
+}
+
+.campo-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--texto-principal);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.campo-checkbox input {
+  accent-color: var(--verde-principal);
+}
+
+/* Escolha do tipo de regra (cards selecionáveis) */
+.opcoes-cartao {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+}
+
+.opcao-cartao {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--fundo-card);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.opcao-cartao input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.opcao-cartao strong {
+  color: var(--texto-principal);
+  font-size: 12px;
+}
+
+.opcao-cartao span {
+  color: var(--texto-secundario);
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.opcao-cartao:hover {
+  background: var(--fundo-hover);
+}
+
+.opcao-cartao:has(input:checked) {
+  background: var(--verde-claro);
+  border-color: var(--verde-principal);
+}
+
+.opcao-cartao:has(input:focus-visible) {
+  box-shadow: 0 0 0 3px var(--verde-foco);
+}
+
+.form-erro-geral {
+  margin: 0;
+  padding: 8px 12px;
+  background: var(--erro-fundo);
+  border: 1px solid var(--erro-borda);
+  border-radius: 6px;
+  color: var(--erro);
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .form-grade,
+  .form-grade-3 {
+    grid-template-columns: 1fr;
+  }
+}

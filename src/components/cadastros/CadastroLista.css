@@ -1,0 +1,17 @@
+/* Lista de cadastro — cores vêm das variáveis do src/index.css */
+.cadastro-lista {
+  padding: 16px;
+}
+
+.cadastro-lista-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.cadastro-lista-opcoes {
+  width: 1%;
+}

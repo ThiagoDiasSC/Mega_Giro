@@ -1,0 +1,95 @@
+/* Card de tipo de importação — segue o .import-item da Home (borda verde à esquerda).
+   Cores vêm das variáveis do src/index.css */
+.importacao-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px 14px;
+  background: var(--fundo-card);
+  border: 1px solid var(--borda);
+  border-left: 3px solid var(--verde-principal);
+  border-radius: 6px;
+  color: var(--texto-principal);
+  font-family: inherit;
+  text-align: left;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+
+.importacao-card:hover {
+  background: var(--fundo-hover);
+  box-shadow: 0 2px 6px var(--sombra);
+}
+
+.importacao-card:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--verde-foco);
+}
+
+.importacao-card-atrasada {
+  border-left-color: var(--aviso);
+}
+
+.importacao-card-nunca-importada {
+  border-left-color: var(--borda-forte);
+}
+
+.importacao-card-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.importacao-card-topo strong {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.importacao-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.importacao-card-tags span {
+  padding: 2px 8px;
+  background: var(--verde-claro);
+  border-radius: 999px;
+  color: var(--verde-escuro);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.importacao-card-dados {
+  display: grid;
+  grid-template-columns: 1.4fr 1.2fr 0.8fr;
+  gap: 8px;
+  margin: 0;
+}
+
+.importacao-card-dados dt {
+  color: var(--texto-secundario);
+  font-size: 9px;
+}
+
+.importacao-card-dados dd {
+  margin: 2px 0 0;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.importacao-card-vazio {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 10px;
+  font-style: italic;
+}
+
+.importacao-card-acao {
+  margin-top: auto;
+  color: var(--verde-principal);
+  font-size: 10px;
+  font-weight: 700;
+}

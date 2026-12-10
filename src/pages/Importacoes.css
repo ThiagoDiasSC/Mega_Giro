@@ -1,0 +1,39 @@
+/* Tela de Importações — título e cards brancos vêm do Bonificacao.css.
+   Cores vêm das variáveis do src/index.css */
+.importacoes-secao {
+  padding: 16px;
+}
+
+.importacoes-secao-cabecalho {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.importacoes-secao-cabecalho h2 {
+  margin: 0;
+  color: var(--texto-principal);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.importacoes-secao-cabecalho span {
+  color: var(--texto-secundario);
+  font-size: 10px;
+}
+
+.importacoes-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.importacoes-carregando {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 11px;
+}

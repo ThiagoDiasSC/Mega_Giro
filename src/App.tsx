@@ -8,6 +8,9 @@ import Ow from './pages/Ow'
 import Bonificacao from './pages/Bonificacao'
 import Rgb from './pages/Rgb'
 import Combos from './pages/Combos'
+import Importacoes from './pages/Importacoes'
+import Cadastros from './pages/Cadastros'
+import Clientes from './pages/Clientes'
 
 function App() {
   const path = window.location.pathname
@@ -46,6 +49,18 @@ function App() {
 
   if (path === '/combos') {
     return <Combos />
+  }
+
+  if (path === '/importacoes') {
+    return <Importacoes />
+  }
+
+  if (path === '/cadastros') {
+    return <Cadastros />
+  }
+
+  if (path === '/clientes') {
+    return <Clientes />
   }
 
   return <Login />

@@ -125,9 +125,9 @@ const acoes: { id: string; label: string; icon: ReactNode; rota?: string }[] = [
 
 const itensPrincipais: { id: string; label: string; icon: ReactNode; rota?: string }[] = [
   { id: 'bonificacao', label: 'Controle de Bonificação', icon: icons.documento, rota: '/bonificacao' },
-  { id: 'importacoes', label: 'Importações', icon: icons.documento },
-  { id: 'cadastros', label: 'Cadastros', icon: icons.lista },
-  { id: 'clientes', label: 'Clientes', icon: icons.usuarios },
+  { id: 'importacoes', label: 'Importações', icon: icons.documento, rota: '/importacoes' },
+  { id: 'cadastros', label: 'Cadastros', icon: icons.lista, rota: '/cadastros' },
+  { id: 'clientes', label: 'Clientes', icon: icons.usuarios, rota: '/clientes' },
 ]
 
 function itemDaPaginaAtual() {
