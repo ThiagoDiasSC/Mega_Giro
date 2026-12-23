@@ -1,17 +1,10 @@
 import { useState } from 'react'
 import Header from '../components/Header'
 import Sidebar from '../components/Sidebar'
+import BotaoResumo from '../components/BotaoResumo'
+import { resumoBlAdega } from '../mocks/clientesAcoes'
+import { baixarRelatorioResumo, type ColunaCliente } from '../utils/relatorioResumo'
 import './BlAdega.css'
-
-interface RevendaResumo {
-  id: string
-  revenda: string
-  qtdClientes: number
-  aderido: number
-  meta: number
-  realizado: number
-  ressarcimento: number
-}
 
 interface ClienteDetalhe {
   codX: string
@@ -27,21 +20,27 @@ interface ClienteDetalhe {
   dif: number
 }
 
+// Colunas da aba de clientes do relatório em Excel
+const colunasRelatorio: ColunaCliente<ClienteDetalhe>[] = [
+  { titulo: 'COD X', largura: 14, valor: (c) => c.codX },
+  { titulo: 'COD INTERNO', largura: 15, valor: (c) => c.codInterno },
+  { titulo: 'NOME FANTASIA', largura: 44, valor: (c) => c.nomeFantasia },
+  { titulo: 'RAZÃO SOCIAL', largura: 26, valor: (c) => c.razaoSocial },
+  { titulo: 'PASTA', largura: 24, valor: (c) => c.pasta },
+  { titulo: 'REVENDA', largura: 16, valor: (c) => c.revenda },
+  { titulo: 'CANAL', largura: 10, valor: (c) => c.canal },
+  { titulo: 'META', largura: 10, formato: 'numero', valor: (c) => c.meta },
+  { titulo: 'REAL', largura: 10, formato: 'numero', valor: (c) => c.realizado },
+  { titulo: '%', largura: 10, formato: 'percentual', valor: (c) => (c.meta ? c.realizado / c.meta : 0) },
+  { titulo: 'RESSARCIMENTO', largura: 18, formato: 'moeda', valor: (c) => c.ressarcimento },
+  { titulo: 'DIF', largura: 14, formato: 'moeda', valor: (c) => c.dif },
+]
+
 export default function BlAdega() {
   const [periodoSelecionado, setPeriodoSelecionado] = useState<string>('2026-11')
   const [revendaSelecionada, setRevendaSelecionada] = useState<string>('TODAS')
   const [buscaCliente, setBuscaCliente] = useState<string>('')
   const [abaAtiva, setAbaAtiva] = useState<'resumo' | 'detalhado'>('resumo')
-
-  // Dados consolidados baseados nas planilhas
-  const dadosResumo: RevendaResumo[] = [
-    { id: '1', revenda: 'MEGAGIRO CF', qtdClientes: 5, aderido: 0, meta: 1560, realizado: 130, ressarcimento: 0 },
-    { id: '2', revenda: 'MEGAGIRO MH', qtdClientes: 2, aderido: 0, meta: 610, realizado: 56.292, ressarcimento: 0 },
-    { id: '3', revenda: 'MEGAGIRO GV', qtdClientes: 4, aderido: 0, meta: 1280, realizado: 42, ressarcimento: 0 },
-    { id: '4', revenda: 'MEGAGIRO TO', qtdClientes: 5, aderido: 0, meta: 830, realizado: 125.833, ressarcimento: 0 },
-    { id: '5', revenda: 'MEGAGIRO ITB', qtdClientes: 14, aderido: 0, meta: 2520, realizado: 785, ressarcimento: 0 },
-    { id: '6', revenda: 'MEGAGIRO JM', qtdClientes: 1, aderido: 0, meta: 180, realizado: 50, ressarcimento: 0 },
-  ]
 
   const dadosClientes: ClienteDetalhe[] = [
     { codX: 'X660BX0403', codInterno: '3001-0403', nomeFantasia: 'F Z DE CARVALHO', razaoSocial: 'DIST BEBIDAS ZAMBEV', pasta: 'SEXTA FEIRA SEMANAL', revenda: 'MEGAGIRO GV', canal: 'Adega', meta: 490, realizado: 0, ressarcimento: 0, dif: 0 },
@@ -66,9 +65,9 @@ export default function BlAdega() {
   ]
 
   // Totais calculados
-  const totalMetaResumo = dadosResumo.reduce((acc, item) => acc + item.meta, 0)
-  const totalRealizadoResumo = dadosResumo.reduce((acc, item) => acc + item.realizado, 0)
-  const totalClientesResumo = dadosResumo.reduce((acc, item) => acc + item.qtdClientes, 0)
+  const totalMetaResumo = resumoBlAdega.reduce((acc, item) => acc + item.meta, 0)
+  const totalRealizadoResumo = resumoBlAdega.reduce((acc, item) => acc + item.realizado, 0)
+  const totalClientesResumo = resumoBlAdega.reduce((acc, item) => acc + item.qtdClientes, 0)
   const percRealizadoGeral = totalMetaResumo > 0 ? ((totalRealizadoResumo / totalMetaResumo) * 100).toFixed(2) : '0,00'
 
   // Filtragem dos clientes
@@ -80,6 +79,21 @@ export default function BlAdega() {
       cliente.codInterno.toLowerCase().includes(buscaCliente.toLowerCase())
     return matchRevenda && matchBusca
   })
+
+  // O relatório respeita o filtro de revenda; a busca por cliente vale só para a tabela da tela
+  function gerarResumo() {
+    const daRevenda = (item: { revenda: string }) =>
+      revendaSelecionada === 'TODAS' || item.revenda === revendaSelecionada
+
+    return baixarRelatorioResumo({
+      acao: 'BL ADEGA',
+      periodo: periodoSelecionado,
+      revenda: revendaSelecionada === 'TODAS' ? null : revendaSelecionada,
+      resumo: resumoBlAdega.filter(daRevenda).map((r) => ({ ...r, qtdCliente: r.qtdClientes, ressarcido: 0 })),
+      clientes: dadosClientes.filter(daRevenda),
+      colunasCliente: colunasRelatorio,
+    })
+  }
 
   // Formatar o período selecionado para exibição dinâmica no título se desejar (ex: "NOVEMBRO/2026")
   const formatarMesAno = (valorData: string) => {
@@ -118,7 +132,7 @@ export default function BlAdega() {
                     id="filtro-periodo"
                     type="month"
                     value={periodoSelecionado}
-                    onChange={(e) => setPeriodoSelecionado(e.target.value)}
+                    onChange={(e) => e.target.value && setPeriodoSelecionado(e.target.value)}
                     style={{
                       minWidth: '170px',
                       height: '38px',
@@ -150,6 +164,8 @@ export default function BlAdega() {
                     <option value="MEGAGIRO JM">MEGAGIRO JM</option>
                   </select>
                 </div>
+
+                <BotaoResumo onGerar={gerarResumo} />
               </div>
             </div>
 
@@ -247,7 +263,7 @@ export default function BlAdega() {
                       </tr>
                     </thead>
                     <tbody>
-                      {dadosResumo.map((item) => {
+                      {resumoBlAdega.map((item) => {
                         const percRealizado = item.meta > 0 ? ((item.realizado / item.meta) * 100).toFixed(2) : '0,00'
                         return (
                           <tr key={item.id}>

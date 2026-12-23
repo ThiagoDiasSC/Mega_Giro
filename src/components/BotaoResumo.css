@@ -1,0 +1,17 @@
+/* Alinhado à base dos filtros, ao lado dos quais o botão fica */
+.botao-resumo {
+  display: flex;
+  align-items: center;
+  align-self: flex-end;
+  gap: 10px;
+}
+
+.botao-resumo svg {
+  width: 15px;
+  height: 15px;
+}
+
+.botao-resumo-erro {
+  color: var(--erro);
+  font-size: 11px;
+}

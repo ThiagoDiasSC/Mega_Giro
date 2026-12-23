@@ -30,23 +30,19 @@ const unicos = (valores: string[]) => [...new Set(valores)].sort((a, b) => a.loc
 export const FILTROS_VAZIOS: FiltrosClientes = {
   busca: '',
   revendas: [],
-  supervisor: '',
   vendedor: '',
   canal: '',
   agrupamento: '',
   porte: '',
-  municipio: '',
   situacao: '',
 }
 
 function atendeFiltros(c: Cliente, f: FiltrosClientes, termo: string, termoDigitos: string) {
   if (f.revendas.length && !f.revendas.includes(c.revenda)) return false
-  if (f.supervisor && c.supervisor !== f.supervisor) return false
   if (f.vendedor && c.vendedor !== f.vendedor) return false
-  if (f.canal && c.canal !== f.canal) return false
+  if (f.canal &&c.canal !== f.canal) return false
   if (f.agrupamento && c.agrupamento !== f.agrupamento) return false
   if (f.porte && c.porte !== f.porte) return false
-  if (f.municipio && c.municipio !== f.municipio) return false
   if (f.situacao && c.situacao !== f.situacao) return false
   if (!termo) return true
 
@@ -98,12 +94,10 @@ export async function obterOpcoesFiltro(): Promise<OpcoesFiltroClientes> {
   const clientes = clientesMock()
   return {
     revendas: unicos(clientes.map((c) => c.revenda)),
-    supervisores: unicos(clientes.map((c) => c.supervisor)),
     vendedores: unicos(clientes.map((c) => c.vendedor)),
     canais: unicos(clientes.map((c) => c.canal)),
     agrupamentos: unicos(clientes.map((c) => c.agrupamento)),
     portes: unicos(clientes.map((c) => c.porte)),
-    municipios: unicos(clientes.map((c) => c.municipio)),
   }
 }
 

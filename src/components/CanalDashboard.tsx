@@ -1,4 +1,6 @@
 import { useState, type ReactNode } from 'react'
+import BotaoResumo from './BotaoResumo'
+import { baixarRelatorioResumo, type ColunaCliente, type LinhaResumo } from '../utils/relatorioResumo'
 import './CanalDashboard.css'
 
 export type ClienteCanal = {
@@ -18,15 +20,21 @@ type Props = {
   clientes: ClienteCanal[]
 }
 
-type ResumoRevenda = {
-  revenda: string
-  qtdCliente: number
-  aderido: number
-  meta: number
-  realizado: number
-  ressarcimento: number
-  ressarcido: number
-}
+type ResumoRevenda = LinhaResumo
+
+// Colunas da aba de clientes do relatório em Excel
+const colunasRelatorio: ColunaCliente<ClienteCanal>[] = [
+  { titulo: 'CÓDIGO', largura: 11, valor: (c) => c.codigo },
+  { titulo: 'CLIENTE', largura: 32, valor: (c) => c.nome },
+  { titulo: 'REVENDA', largura: 16, valor: (c) => c.revenda },
+  { titulo: 'ADERIDO', largura: 11, valor: (c) => (c.aderido ? 'SIM' : 'NÃO') },
+  { titulo: 'META', largura: 11, formato: 'numero', valor: (c) => c.meta },
+  { titulo: 'REALIZADO', largura: 13, formato: 'numero', valor: (c) => c.realizado },
+  { titulo: '% REALIZADO', largura: 15, formato: 'percentual', valor: (c) => (c.meta ? c.realizado / c.meta : 0) },
+  { titulo: 'RESSARCIMENTO', largura: 18, formato: 'moeda', valor: (c) => c.ressarcimento },
+  { titulo: 'RESSARCIDO', largura: 16, formato: 'moeda', valor: (c) => c.ressarcido },
+  { titulo: 'DIF', largura: 14, formato: 'moeda', valor: (c) => c.ressarcimento - c.ressarcido },
+]
 
 const MESES = [
   'JANEIRO', 'FEVEREIRO', 'MARÇO', 'ABRIL', 'MAIO', 'JUNHO',
@@ -164,6 +172,19 @@ function CanalDashboard({ titulo, descricao, clientes }: Props) {
               ))}
             </select>
           </label>
+
+          <BotaoResumo
+            onGerar={() =>
+              baixarRelatorioResumo({
+                acao: titulo,
+                periodo,
+                revenda: filtroRevenda === 'todas' ? null : filtroRevenda,
+                resumo,
+                clientes: clientesFiltrados,
+                colunasCliente: colunasRelatorio,
+              })
+            }
+          />
         </div>
       </section>
 

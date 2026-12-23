@@ -86,12 +86,10 @@ function Clientes() {
   const temFiltro = JSON.stringify(filtros) !== JSON.stringify(FILTROS_VAZIOS) || buscaDigitada !== ''
 
   const selects: { campo: FiltroSelect; rotulo: string; lista: string[] }[] = [
-    { campo: 'supervisor', rotulo: 'Supervisor', lista: opcoes?.supervisores ?? [] },
     { campo: 'vendedor', rotulo: 'Vendedor', lista: opcoes?.vendedores ?? [] },
     { campo: 'canal', rotulo: 'Canal', lista: opcoes?.canais ?? [] },
     { campo: 'agrupamento', rotulo: 'Agrupamento', lista: opcoes?.agrupamentos ?? [] },
     { campo: 'porte', rotulo: 'Porte', lista: opcoes?.portes ?? [] },
-    { campo: 'municipio', rotulo: 'Município', lista: opcoes?.municipios ?? [] },
   ]
 
   const dados = resultado?.dados
@@ -231,7 +229,6 @@ function Clientes() {
                       <th>Vendedor</th>
                       <th>Canal</th>
                       <th>Porte</th>
-                      <th>Município</th>
                       <th>Situação</th>
                       <th className="num">Última compra</th>
                     </tr>
@@ -239,14 +236,14 @@ function Clientes() {
                   <tbody>
                     {!dados && (
                       <tr>
-                        <td colSpan={11} className="tabela-vazia">
+                        <td colSpan={10} className="tabela-vazia">
                           Carregando clientes...
                         </td>
                       </tr>
                     )}
                     {dados?.itens.length === 0 && (
                       <tr>
-                        <td colSpan={11} className="tabela-vazia">
+                        <td colSpan={10} className="tabela-vazia">
                           Nenhum cliente encontrado com os filtros aplicados.
                         </td>
                       </tr>
@@ -272,7 +269,6 @@ function Clientes() {
                         <td>{c.vendedor}</td>
                         <td>{c.canal}</td>
                         <td>{c.porte}</td>
-                        <td>{c.municipio}</td>
                         <td>
                           <StatusBadge variante={c.situacao === 'ativo' ? 'sucesso' : 'neutro'}>
                             {c.situacao === 'ativo' ? 'Ativo' : 'Inativo'}
@@ -285,7 +281,7 @@ function Clientes() {
                   {dados && dados.total > 0 && (
                     <tfoot>
                       <tr>
-                        <td colSpan={10}>Total de clientes filtrados</td>
+                        <td colSpan={9}>Total de clientes filtrados</td>
                         <td className="num">{formatarNumero(dados.total)}</td>
                       </tr>
                     </tfoot>

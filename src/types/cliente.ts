@@ -44,12 +44,10 @@ export interface ParticipacaoAcao {
 export interface FiltrosClientes {
   busca: string // razão social, nome fantasia, código interno, Código X ou CNPJ
   revendas: string[] // vazio = todas
-  supervisor: string
   vendedor: string
   canal: string
   agrupamento: string
   porte: string
-  municipio: string
   situacao: '' | SituacaoCliente
 }
 
@@ -67,10 +65,8 @@ export interface IndicadoresClientes {
 
 export interface OpcoesFiltroClientes {
   revendas: string[]
-  supervisores: string[]
   vendedores: string[]
   canais: string[]
   agrupamentos: string[]
   portes: string[]
-  municipios: string[]
 }
